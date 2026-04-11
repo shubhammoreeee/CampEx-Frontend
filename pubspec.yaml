@@ -54,6 +54,15 @@ dev_dependencies:
   build_runner: ^2.13.1
   freezed: ^3.2.5
   json_serializable: ^6.13.1
+  flutter_launcher_icons: ^0.13.1
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/campexLogo.png"
+
+  adaptive_icon_background: "#000000"   # or any color
+  adaptive_icon_foreground: "assets/images/campexlogo.png"
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
