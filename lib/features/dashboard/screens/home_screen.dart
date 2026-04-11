@@ -1,37 +1,45 @@
+import 'package:first_app/features/dashboard/widgets/category.dart';
+import 'package:first_app/features/dashboard/widgets/header.dart';
+import 'package:first_app/features/dashboard/widgets/offer.dart';
+import 'package:first_app/features/dashboard/widgets/product_list.dart';
+import 'package:first_app/features/dashboard/widgets/search_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../auth/controllers/auth_controller.dart';
-import '../../auth/screens/login_screen.dart';
 
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Funica Home'),
-        centerTitle: true,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: () async {
-              await ref.read(authControllerProvider.notifier).logout();
-              if (context.mounted) {
-                Navigator.pushAndRemoveUntil(
-                  context,
-                  MaterialPageRoute(builder: (_) => const LoginScreen()),
-                  (route) => false,
-                );
-              }
-            },
-          ),
-        ],
-      ),
-      body: const Center(
-        child: Text(
-          'Welcome to Funica!',
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+  titleSpacing: 0, // important for alignment
+  title: HeaderWidget(
+    name: "Andrew Ainsley",
+    greeting: "Good Morning 👋",
+    imageUrl: "https://pngimg.com/uploads/armchair/armchair_PNG7035.png",
+  ),
+),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SearchBarWidget(
+  onChanged: (value) {
+    print("Search: $value");
+  },
+  onFilterTap: () {
+    print("Open filter");
+  },
+),
+SpecialOffersSection(),
+CategorySection(),
+MostPopularSection(),
+            ],
+          )
+        ),
         ),
       ),
     );
