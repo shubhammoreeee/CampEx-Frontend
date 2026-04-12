@@ -1,3 +1,4 @@
+import 'package:first_app/features/dashboard/screens/most_popular_all_screen.dart';
 import 'package:first_app/features/dashboard/widgets/filter_chips.dart';
 import 'package:first_app/features/dashboard/widgets/product_card.dart';
 import 'package:first_app/features/dashboard/widgets/product_data.dart';
@@ -36,17 +37,25 @@ class _MostPopularSectionState extends State<MostPopularSection> {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            Text(
-              "See All",
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Theme.of(context).colorScheme.onSurface,
+            GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const MostPopularAllScreen()),
+                );
+              },
+              child: Text(
+                "See All",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
               ),
             ),
           ],
         ),
 
-        const SizedBox(height: 10),
+        const SizedBox(height: 8),
 
         // FILTERS
         FilterChipsWidget(
@@ -59,7 +68,7 @@ class _MostPopularSectionState extends State<MostPopularSection> {
           },
         ),
 
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
 
         // GRID
         GridView.builder(
@@ -68,9 +77,9 @@ class _MostPopularSectionState extends State<MostPopularSection> {
           physics: const NeverScrollableScrollPhysics(),
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
-            mainAxisSpacing: 16,
-            crossAxisSpacing: 12,
-            childAspectRatio: 0.7,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 10,
+            childAspectRatio: 0.72,
           ),
           itemBuilder: (context, index) {
             return ProductCard(product: filteredProducts[index]);

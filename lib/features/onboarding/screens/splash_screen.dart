@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../auth/controllers/auth_controller.dart';
-import '../../dashboard/screens/home_screen.dart';
+import '../../dashboard/screens/main_screen.dart';
 import 'welcome_screen.dart';
 import '../../../widgets/app_logo.dart';
 import '../../../widgets/custom_loader.dart';
@@ -37,7 +37,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
       if (auth != null) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (_) => const HomeScreen()),
+          MaterialPageRoute(builder: (_) => const MainScreen()),
         );
       } else {
         Navigator.pushReplacement(

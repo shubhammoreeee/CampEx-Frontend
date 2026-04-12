@@ -7,7 +7,7 @@ import '../../../widgets/app_logo.dart';
 import '../controllers/auth_controller.dart';
 import 'signup_screen.dart';
 import 'forgot_password/forgot_password_screen.dart';
-import '../../dashboard/screens/home_screen.dart';
+import '../../dashboard/screens/main_screen.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -53,10 +53,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       next.maybeWhen(
         data: (user) {
           if (user != null) {
-            // Navigate to home on success
             Navigator.pushAndRemoveUntil(
               context,
-              MaterialPageRoute(builder: (_) => const HomeScreen()),
+              MaterialPageRoute(builder: (_) => const MainScreen()),
               (route) => false,
             );
           }

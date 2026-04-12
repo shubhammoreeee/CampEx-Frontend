@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:first_app/features/dashboard/screens/home_screen.dart';
+import 'package:first_app/features/dashboard/screens/main_screen.dart';
 import 'package:first_app/widgets/custom_loader.dart';
 
 class CongratulationScreen extends StatefulWidget {
@@ -19,7 +19,7 @@ class _CongratulationScreenState extends State<CongratulationScreen> {
       if (mounted) {
         Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (_) => const HomeScreen()),
+          MaterialPageRoute(builder: (_) => const MainScreen()),
           (route) => false,
         );
       }

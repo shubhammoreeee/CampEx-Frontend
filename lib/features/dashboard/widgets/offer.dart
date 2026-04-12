@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:first_app/features/dashboard/screens/special_offers_screen.dart';
 import 'package:first_app/features/dashboard/widgets/offer_banner.dart';
 import 'package:flutter/material.dart';
 
@@ -92,17 +93,25 @@ class _SpecialOffersSectionState extends State<SpecialOffersSection> {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            Text(
-              "See All",
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Theme.of(context).colorScheme.onSurface,
+            GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const SpecialOffersScreen()),
+                );
+              },
+              child: Text(
+                "See All",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
               ),
             ),
           ],
         ),
 
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
 
         // SLIDER
         SizedBox(
@@ -122,7 +131,7 @@ class _SpecialOffersSectionState extends State<SpecialOffersSection> {
           ),
         ),
 
-        const SizedBox(height: 10),
+        const SizedBox(height: 6),
 
         // DOTS
         Row(

@@ -4,6 +4,7 @@ import 'package:first_app/features/dashboard/widgets/offer.dart';
 import 'package:first_app/features/dashboard/widgets/product_list.dart';
 import 'package:first_app/features/dashboard/widgets/search_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:first_app/features/dashboard/screens/search_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -26,14 +27,31 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SearchBarWidget(
-  onChanged: (value) {
-    print("Search: $value");
-  },
-  onFilterTap: () {
-    print("Open filter");
-  },
-),
+
+              Hero(
+                tag: 'search_bar',
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: SearchBarWidget(
+                    readOnly: true,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        PageRouteBuilder(
+                          pageBuilder: (context, animation, secondaryAnimation) => const SearchScreen(),
+                          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                            return FadeTransition(opacity: animation, child: child);
+                          },
+                          transitionDuration: const Duration(milliseconds: 200),
+                        ),
+                      );
+                    },
+                    onFilterTap: () {
+                      print("Open filter");
+                    },
+                  ),
+                ),
+              ),
 SpecialOffersSection(),
 CategorySection(),
 MostPopularSection(),

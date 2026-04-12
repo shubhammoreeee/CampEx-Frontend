@@ -72,28 +72,30 @@ class AppTheme {
 
   // ================= DARK THEME =================
   static ThemeData darkTheme = ThemeData(
-    useMaterial3: true, // ✅ IMPORTANT
+    useMaterial3: true,
     brightness: Brightness.dark,
-    scaffoldBackgroundColor: const Color(0xFF121212),
+    scaffoldBackgroundColor: const Color(0xFF0F0F0F), // Slightly deeper black
 
     colorScheme: const ColorScheme.dark(
       primary: Colors.white,
       secondary: Colors.grey,
-      surface: Color(0xFF1E1E1E),
+      surface: Color(0xFF1A1A1A), // Premium dark surface
       onPrimary: Colors.black,
       onSecondary: Colors.white,
       onSurface: Colors.white,
+      surfaceContainerHighest: Color(0xFF262626), // Highlight surface
     ),
 
     appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFF121212),
+      backgroundColor: Color(0xFF0F0F0F),
       elevation: 0,
       centerTitle: true,
       iconTheme: IconThemeData(color: Colors.white),
+      actionsIconTheme: IconThemeData(color: Colors.white),
       titleTextStyle: TextStyle(
         color: Colors.white,
-        fontSize: 18,
-        fontWeight: FontWeight.w600,
+        fontSize: 20,
+        fontWeight: FontWeight.bold,
       ),
     ),
 
@@ -105,17 +107,28 @@ class AppTheme {
       ),
       headlineMedium: TextStyle(
         fontSize: 22,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.bold,
         color: Colors.white,
       ),
       bodyLarge: TextStyle(
         fontSize: 16,
-        color: Colors.white70,
+        color: Colors.white,
+        fontWeight: FontWeight.w500,
       ),
       bodyMedium: TextStyle(
         fontSize: 14,
+        color: Colors.white70,
+      ),
+      bodySmall: TextStyle(
+        fontSize: 12,
         color: Colors.white54,
       ),
+    ),
+
+    cardTheme: CardThemeData(
+      color: const Color(0xFF1A1A1A),
+      elevation: 4,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
     ),
 
     elevatedButtonTheme: ElevatedButtonThemeData(
@@ -123,19 +136,21 @@ class AppTheme {
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(30),
         ),
-        padding: const EdgeInsets.symmetric(vertical: 14),
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        elevation: 8,
       ),
     ),
 
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: const Color(0xFF1E1E1E),
+      fillColor: const Color(0xFF1A1A1A),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(15),
         borderSide: BorderSide.none,
       ),
+      hintStyle: const TextStyle(color: Colors.white30),
     ),
   );
 }

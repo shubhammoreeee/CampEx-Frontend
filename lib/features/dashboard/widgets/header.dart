@@ -1,3 +1,5 @@
+import 'package:first_app/features/dashboard/screens/notification_screen.dart';
+import 'package:first_app/features/dashboard/screens/wishlist_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -60,11 +62,21 @@ class HeaderWidget extends StatelessWidget {
             children: [
               IconButton(
                 icon: Icon(CupertinoIcons.bell, color: Theme.of(context).colorScheme.onSurface),
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const NotificationScreen()),
+                  );
+                },
               ),
               IconButton(
                 icon: Icon(CupertinoIcons.heart, color: Theme.of(context).colorScheme.onSurface),
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const WishlistScreen()),
+                  );
+                },
               ),
             ],
           ),

@@ -19,16 +19,16 @@ class CategorySection extends StatelessWidget {
     ];
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: GridView.builder(
         itemCount: categories.length,
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 4, 
-          mainAxisSpacing: 16,
+          mainAxisSpacing: 10,
           crossAxisSpacing: 10,
-          childAspectRatio: 0.75,
+          childAspectRatio: 0.8,
         ),
         itemBuilder: (context, index) {
           final item = categories[index];
